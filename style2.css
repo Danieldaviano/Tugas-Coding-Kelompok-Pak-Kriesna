@@ -1,0 +1,285 @@
+/* style1.css */
+
+/* Reset & Global - Selaras dengan Halaman Sebelumnya */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, Helvetica, sans-serif; /* Menggunakan font Inter dari link Google Fonts di HTML */
+}
+
+body {
+    background-color: #f5f5f5; /* Background abu-abu muda seperti halaman sebelumnya */
+    color: #111;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Container Grid Utama */
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto;
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Div Styling - Efek Kartu Putih yang Elegan */
+.div1, .div2, .div3, .div4, .div5, .div6 {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+/* Image Main Area */
+.div1 { 
+    grid-area: 1 / 1 / 4 / 3; 
+    padding: 0; /* Menghilangkan padding agar gambar penuh */
+    overflow: hidden;
+}
+
+.main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Tambahkan dua baris di bawah ini untuk ketajaman */
+    image-rendering: -webkit-optimize-contrast; 
+    image-rendering: crisp-edges;
+}
+
+.gallery img {
+    flex: 1;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    /* Tambahkan ini agar gambar kecil tetap tajam */
+    image-rendering: auto;
+}
+
+
+/* Map & Address Area */
+.div2 { grid-area: 4 / 1 / 6 / 3;
+background-color: #ffffff; }
+
+.map-container {
+    height: 200px;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.address {
+    font-size: 14px;
+    color: #494747;
+    line-height: 1.4;
+}
+
+.address i {
+    color: #000000;
+    margin-right: 8px;
+}
+
+/* Header Title Area */
+.div3 { 
+    grid-area: 1 / 3 / 2 / 6; 
+    display: flex;
+    align-items: center;
+    background: #000; /* Header hitam seperti desain sebelumnya */
+    color: #fff;
+}
+
+.div3 h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.div3 h1 .thin {
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+/* Content Area */
+.div4 { grid-area: 2 / 3 / 4 / 6; }
+
+.description {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Gallery Area */
+.div5 { 
+    grid-area: 4 / 3 / 5 / 6;
+    padding: 15px;
+}
+
+.gallery {
+    display: flex;
+    gap: 10px;
+    height: 100%;
+    overflow: hidden;
+    object-fit: contain;
+}
+
+.gallery img {
+    flex: 1;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Ticket Info Area - Mirip dengan gaya "collum" di halaman sebelumnya */
+.div6 { 
+    grid-area: 5 / 3 / 6 / 6;
+    background: #000000;
+    border: 1px solid #1f1e1e;
+    color: #fff;
+}
+
+.div6 h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #ffffff;
+    display: inline-block;
+}
+
+.ticket-list {
+    list-style: none;
+    color: #fff;
+}
+
+.ticket-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 15px;
+    color: #fff;
+}
+
+.ticket-list li span:last-child {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Responsive - Layout Stack untuk HP */
+@media (max-width: 850px) {
+    .parent {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .div1 { height: 300px; }
+    
+    .div3 h1 { font-size: 24px; }
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0; /* Pastikan menempel ke kiri */
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.95); /* Sedikit lebih tebal agar teks di bawahnya tidak mengganggu */
+    backdrop-filter: blur(5px); /* Efek blur modern */
+    z-index: 1000;
+    color: #000;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar h1 {
+    font-size: 24px; /* Sesuaikan ukuran font logo */
+}
+
+.navbar a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    opacity: 0.6;
+}
+
+/* Penyesuaian Body & Parent agar tidak tertutup Navbar */
+body {
+    background-color: #f5f5f5;
+    color: #111;
+    padding-top: 100px; /* Memberi ruang untuk navbar fixed */
+    padding-bottom: 60px;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.comment-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    text-align: left;
+}
+
+.comment-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    box-sizing: border-box; /* Agar padding tidak merusak lebar */
+}
+
+.btn-send {
+    background-color: #2c3e50; /* Warna gelap elegan */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.3s;
+}
+
+.btn-send:hover {
+    background-color: #1a252f;
+}
